@@ -5,6 +5,7 @@
       "user": {
         "title": "Butler Calling System Setup",
         "description": "Configure your butler calling system. You'll set up each room and staff member in the following steps.",
+        "data": {
           "name": "System Name",
           "num_rooms": "Number of Rooms",
           "num_staff": "Number of Staff Members"
