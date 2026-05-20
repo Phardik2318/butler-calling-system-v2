@@ -1,0 +1,159 @@
+create_request:
+  name: Create Service Request
+  description: Create a new service request for a room
+  fields:
+    room_number:
+      name: Room Number
+      description: Room number requesting service
+      required: true
+      example: "401"
+      selector:
+        text:
+    service_type:
+      name: Service Type
+      description: Type of service requested
+      required: true
+      selector:
+        select:
+          options:
+            - "housekeeping"
+            - "room_service"
+            - "general_assistance"
+            - "emergency"
+
+accept_request:
+  name: Accept Request
+  description: Accept a service request as a staff member
+  fields:
+    request_id:
+      name: Request ID
+      description: ID of the request to accept
+      required: true
+      example: "A7B3F9"
+      selector:
+        text:
+    staff_id:
+      name: Staff ID
+      description: ID of staff member accepting
+      required: true
+      example: "james_smith"
+      selector:
+        text:
+
+decline_request:
+  name: Decline Request
+  description: Decline a service request
+  fields:
+    request_id:
+      name: Request ID
+      description: ID of the request to decline
+      required: true
+      example: "A7B3F9"
+      selector:
+        text:
+    staff_id:
+      name: Staff ID
+      description: ID of staff member declining
+      required: true
+      example: "james_smith"
+      selector:
+        text:
+
+mark_arrived:
+  name: Mark Arrived
+  description: Mark that staff has arrived at the room
+  fields:
+    request_id:
+      name: Request ID
+      description: ID of the request
+      required: true
+      example: "A7B3F9"
+      selector:
+        text:
+    staff_id:
+      name: Staff ID
+      description: ID of staff member
+      required: true
+      example: "james_smith"
+      selector:
+        text:
+
+complete_request:
+  name: Complete Request
+  description: Mark a request as completed
+  fields:
+    request_id:
+      name: Request ID
+      description: ID of the request to complete
+      required: true
+      example: "A7B3F9"
+      selector:
+        text:
+    staff_id:
+      name: Staff ID
+      description: ID of staff member completing
+      required: true
+      example: "james_smith"
+      selector:
+        text:
+
+cancel_request:
+  name: Cancel Request
+  description: Cancel an active request
+  fields:
+    request_id:
+      name: Request ID
+      description: ID of the request to cancel
+      required: true
+      example: "A7B3F9"
+      selector:
+        text:
+
+reset_room:
+  name: Reset Room
+  description: Reset a room's active request (supervisor)
+  fields:
+    room_number:
+      name: Room Number
+      description: Room number to reset
+      required: true
+      example: "401"
+      selector:
+        text:
+
+force_assign:
+  name: Force Assign
+  description: Force assign a staff member to a request (supervisor)
+  fields:
+    request_id:
+      name: Request ID
+      description: ID of the request
+      required: true
+      example: "A7B3F9"
+      selector:
+        text:
+    staff_id:
+      name: Staff ID
+      description: ID of staff to assign
+      required: true
+      example: "james_smith"
+      selector:
+        text:
+
+set_staff_available:
+  name: Set Staff Availability
+  description: Set staff member availability status
+  fields:
+    staff_id:
+      name: Staff ID
+      description: ID of staff member
+      required: true
+      example: "james_smith"
+      selector:
+        text:
+    available:
+      name: Available
+      description: Whether staff is available
+      required: true
+      selector:
+        boolean:
